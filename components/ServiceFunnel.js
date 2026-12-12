@@ -1914,7 +1914,7 @@ if (currentStep?.nextLabel) {
               <div className="address-help consent-copy">
                 By clicking Submit, I agree to the{" "}
                 <a href="/terms" target="_blank" rel="noopener noreferrer">
-                  Terms of use
+                  Terms Of Use
                 </a>{" "}
                 and{" "}
                 <a
@@ -1922,7 +1922,7 @@ if (currentStep?.nextLabel) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  privacy policy
+                  Privacy Policy
                 </a>{" "}
                 and authorize up to{" "}
                 <a
