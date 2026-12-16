@@ -70,9 +70,9 @@ export default function SolarSplash({ stateName }) {
         <div className="ss-card">
           <p className="ss-card-title">You may qualify if:</p>
           <ul className="ss-reqs">
-            <li><Check /><span>You <strong>own your home</strong></span></li>
-            <li><Check /><span>Your power bill is <strong>over $100 a month</strong></span></li>
-            <li><Check /><span>A local installer <strong>serves your zip code</strong></span></li>
+            <li><Check /><span>You own your home</span></li>
+            <li><Check /><span>Your power bill is over $100 a month</span></li>
+            <li><Check /><span>A local installer serves your zip code</span></li>
           </ul>
           <ZipBox id="check-top" />
         </div>
@@ -147,12 +147,12 @@ export default function SolarSplash({ stateName }) {
         .ss-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
         .ss-card-title { font-weight: 800; font-size: 18px; margin: 0 0 10px; color: #111827; }
         .ss-reqs { list-style: none; padding: 0; margin: 0 0 16px; }
-        .ss-reqs li { display: flex; align-items: center; gap: 10px; font-size: 17px; padding: 6px 0; }
+        .ss-reqs li { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #111827; padding: 6px 0; }
         .ss-check { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; background: #16a34a; color: #fff; font-weight: 800; font-size: 14px; flex: none; }
         .ss-zip { display: flex; flex-wrap: wrap; gap: 10px; }
-        .ss-zip input { flex: 1 1 160px; min-width: 0; font-size: 18px; padding: 14px 14px; border: 2px solid #d1d5db; border-radius: 10px; }
+        .ss-zip input { flex: 1 1 100%; min-width: 0; font-size: 18px; padding: 14px 14px; border: 2px solid #d1d5db; border-radius: 10px; }
         .ss-zip input:focus { outline: none; border-color: #16a34a; }
-        .ss-zip button, .ss-btn { flex: 1 1 200px; background: #16a34a; color: #fff; border: 0; border-radius: 10px; padding: 15px 18px; font-size: 18px; font-weight: 800; cursor: pointer; text-align: center; text-decoration: none; display: inline-block; }
+        .ss-zip button, .ss-btn { flex: 1 1 100%; background: #16a34a; color: #fff; border: 0; border-radius: 10px; padding: 15px 18px; font-size: 18px; font-weight: 800; cursor: pointer; text-align: center; text-decoration: none; display: inline-block; }
         .ss-zip button:hover, .ss-btn:hover { background: #15803d; }
         .ss-zip-error { width: 100%; color: #dc2626; margin: 0; font-size: 15px; }
         .ss-zip-note { width: 100%; margin: 2px 0 0; font-size: 14px; color: #6b7280; text-align: center; }
