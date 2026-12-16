@@ -105,9 +105,27 @@ function getTrackingParams() {
   };
 }
 
+// OpenAI Ads ids the pixel keeps in first-party cookies: oppref (ad click, also in the landing URL) and
+// obref (browser). The server passes them on its sale event so OpenAI can credit the ad.
+function getCookie(name) {
+  if (typeof document === "undefined") return "";
+  const match = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]+)"));
+  return match ? decodeURIComponent(match[1]) : "";
+}
+function getOppref() {
+  if (typeof window === "undefined") return "";
+  return new URLSearchParams(window.location.search).get("oppref") || getCookie("__oppref");
+}
+
 // Meta's pixel can set _fbp/_fbc after the page loads, so re-read them when the lead is sent
 function withMetaIds(form) {
-  return { ...form, fbc: form.fbc || getFbc(), fbp: form.fbp || getFbp() };
+  return {
+    ...form,
+    fbc: form.fbc || getFbc(),
+    fbp: form.fbp || getFbp(),
+    oppref: form.oppref || getOppref(),
+    obref: form.obref || getCookie("__obref"),
+  };
 }
 
 const OUR_PIXEL_ID = "1277043514524468";
