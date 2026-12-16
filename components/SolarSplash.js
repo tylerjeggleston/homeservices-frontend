@@ -82,6 +82,7 @@ export default function SolarSplash({ stateName }) {
 
         <article className="ss-article">
           <h2>Your electric bill isn&apos;t going down. Here&apos;s why.</h2>
+          <img className="ss-img ss-wide" src="/solar-splash/data-center.webp" alt="A huge data center connected to high-voltage power lines" loading="lazy" />
           <p>
             Giant data centers for AI and cloud computing are being built across the country, and they use
             staggering amounts of electricity. Some use as much power as an entire city. Utilities are scrambling
@@ -92,7 +93,7 @@ export default function SolarSplash({ stateName }) {
             In other words, <strong>your bill is helping pay for Big Tech&apos;s power</strong>. And with more of these
             facilities coming, many homeowners expect rates to keep climbing.
           </p>
-          <img className="ss-img" src="/solar-splash/rising-bills.webp" alt="Homeowner frustrated by a rising electric bill" loading="lazy" />
+          <img className="ss-img ss-wide" src="/solar-splash/rising-bills.webp" alt="Homeowner frustrated by a rising electric bill" loading="lazy" />
 
           <h2>Now homeowners are getting paid to power the grid</h2>
           <p>
@@ -104,7 +105,7 @@ export default function SolarSplash({ stateName }) {
             Some programs go further: homes with a solar battery can get paid to share stored power when the grid is
             under strain. Instead of only paying the power company, your roof can start working for you.
           </p>
-          <img className="ss-img" src="/solar-splash/meter-export.webp" alt="Home solar system sending power back to the grid" loading="lazy" />
+          <img className="ss-img ss-wide" src="/solar-splash/before-after.webp" alt="Electric bill before solar compared with a credit after solar" loading="lazy" />
 
           <div className="ss-inline-cta">
             <p>See if your home could get paid to power the grid {where}.</p>
@@ -123,7 +124,7 @@ export default function SolarSplash({ stateName }) {
             panels up front. You pay a set monthly amount that for many homeowners comes in lower than what they
             were paying the utility, so they can start saving from the first month.
           </p>
-          <img className="ss-img" src="/solar-splash/bill-vs-earned.webp" alt="Utility bill compared with earnings from the grid" loading="lazy" />
+          <img className="ss-img ss-wide" src="/solar-splash/incentives.webp" alt="Solar programs, incentives and rebates" loading="lazy" />
 
           <h2>What homeowners in qualifying zip codes may get</h2>
           <ul className="ss-gets">
@@ -135,7 +136,7 @@ export default function SolarSplash({ stateName }) {
           </ul>
 
           <h2>How it works</h2>
-          <img className="ss-img" src="/solar-splash/grid-steps.webp" alt="Panels collect sun, battery stores energy, home is powered, you get paid" loading="lazy" />
+          <img className="ss-img ss-wide" src="/solar-splash/how-it-works.webp" alt="Panels collect sun, battery stores energy, home is powered, extra power goes to the grid" loading="lazy" />
           <ol className="ss-steps">
             <li><strong>Enter your zip code.</strong> We check which programs and installers serve your area.</li>
             <li><strong>Answer a few quick questions</strong> about your home and your power bill.</li>
@@ -200,6 +201,7 @@ export default function SolarSplash({ stateName }) {
         .ss-kicker { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #6b7280; margin: 6px 0 0; font-weight: 700; }
         .ss-hero { width: 100%; border-radius: 14px; margin: 0 0 16px; display: block; aspect-ratio: 16/9; object-fit: cover; }
         .ss-img { width: 100%; max-width: 520px; display: block; margin: 18px auto 22px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+        .ss-img.ss-wide { max-width: 100%; }
         .ss-gets { list-style: none; padding: 0; margin: 0 0 8px; }
         .ss-gets li { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #111827; padding: 6px 0; }
         .ss-disclaimer { font-size: 13px; color: #6b7280; line-height: 1.5; margin-top: 24px; }
