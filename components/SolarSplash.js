@@ -68,7 +68,7 @@ export default function SolarSplash({ stateName }) {
         <h1>{who} Can Now Get Solar Panels For No Upfront Cost!</h1>
         <p className="ss-sub">If you pay more than $99/month for power, you will most likely qualify.</p>
 
-        <img className="ss-hero" src="/services/solar.jpg" alt="Installers putting solar panels on a home's roof" />
+        <img className="ss-hero" src="/solar-splash/hero.webp" alt="Installers putting solar panels on a home's roof" />
 
         <div className="ss-card">
           <p className="ss-card-title">You may qualify if:</p>
