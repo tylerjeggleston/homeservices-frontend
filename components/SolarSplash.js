@@ -64,8 +64,11 @@ export default function SolarSplash({ stateName }) {
       </header>
 
       <main className="ss-main">
+        <p className="ss-kicker">Advertorial · Solar Programs Update</p>
         <h1>{who} Can Now Get Solar Panels For No Upfront Cost!</h1>
         <p className="ss-sub">If you pay more than $99/month for power, you will most likely qualify.</p>
+
+        <img className="ss-hero" src="/services/solar.jpg" alt="Installers putting solar panels on a home's roof" />
 
         <div className="ss-card">
           <p className="ss-card-title">You may qualify if:</p>
@@ -78,51 +81,79 @@ export default function SolarSplash({ stateName }) {
         </div>
 
         <article className="ss-article">
-          <h2>Why so many homeowners are looking at solar right now</h2>
+          <h2>Your electric bill isn&apos;t going down. Here&apos;s why.</h2>
           <p>
-            Electricity rates keep climbing, and for most homes the power bill is one of the few monthly costs
-            that only seems to go one direction. Solar lets you make much of your own electricity, so less of it
-            comes from the utility at their rates.
+            Giant data centers for AI and cloud computing are being built across the country, and they use
+            staggering amounts of electricity. Some use as much power as an entire city. Utilities are scrambling
+            to keep up, and a big part of the cost of new power plants and power lines ends up on regular
+            homeowners&apos; bills.
           </p>
           <p>
-            What used to stop most people was the price tag. A full system was a large upfront expense, and only
-            some homeowners could take that on.
+            In other words, <strong>your bill is helping pay for Big Tech&apos;s power</strong>. And with more of these
+            facilities coming, many homeowners expect rates to keep climbing.
           </p>
+          <img className="ss-img" src="/solar-splash/rising-bills.webp" alt="Homeowner frustrated by a rising electric bill" loading="lazy" />
 
-          <h2>How no-upfront-cost solar works</h2>
+          <h2>Now homeowners are getting paid to power the grid</h2>
           <p>
-            Many installers now offer options where <strong>you pay nothing to have the panels installed</strong>.
-            Instead of buying the system outright, you pay a set monthly amount for the power it produces or for
-            the system itself. For many homeowners that payment is lower than what they were paying the utility,
-            so they start saving from the first month.
+            Here&apos;s the part the utilities don&apos;t advertise. The grid needs more power than ever, especially
+            on hot afternoons and cold evenings. So in many areas, <strong>homeowners with solar can get credits or
+            even payments for the extra power their system sends back to the grid</strong>.
           </p>
           <p>
-            Which options you can get depends on where you live: your utility, local rules and which installers
-            work in your area. That is why it starts with your zip code.
+            Some programs go further: homes with a solar battery can get paid to share stored power when the grid is
+            under strain. Instead of only paying the power company, your roof can start working for you.
           </p>
+          <img className="ss-img" src="/solar-splash/meter-export.webp" alt="Home solar system sending power back to the grid" loading="lazy" />
 
           <div className="ss-inline-cta">
-            <p>Find out which solar options are available {where}.</p>
-            <a href="#check-bottom" className="ss-btn">See If My Zip Code Qualifies →</a>
+            <p>See if your home could get paid to power the grid {where}.</p>
+            <a href="#check-bottom" className="ss-btn">Check My Zip Code →</a>
           </div>
 
-          <h2>What happens when you check</h2>
+          <h2>Programs, incentives and rebates most homeowners never hear about</h2>
+          <p>
+            Between state programs, local incentives, utility rebates and grid payment programs, there&apos;s more
+            money on the table for solar than most people realize. The catch: <strong>it all depends on your zip
+            code</strong>. What&apos;s available in one town may not be available 20 miles away, and some local
+            programs have limited funding and close once they fill up.
+          </p>
+          <p>
+            That&apos;s also why installers can now offer solar with <strong>$0 down</strong>. You don&apos;t buy the
+            panels up front. You pay a set monthly amount that for many homeowners comes in lower than what they
+            were paying the utility, so they can start saving from the first month.
+          </p>
+          <img className="ss-img" src="/solar-splash/bill-vs-earned.webp" alt="Utility bill compared with earnings from the grid" loading="lazy" />
+
+          <h2>What homeowners in qualifying zip codes may get</h2>
+          <ul className="ss-gets">
+            <li><Check /><span>Solar panels with $0 upfront cost</span></li>
+            <li><Check /><span>A lower, more predictable monthly power cost</span></li>
+            <li><Check /><span>Credits or payments for power sent to the grid</span></li>
+            <li><Check /><span>Battery backup during outages in some programs</span></li>
+            <li><Check /><span>Access to local incentives and rebates</span></li>
+          </ul>
+
+          <h2>How it works</h2>
+          <img className="ss-img" src="/solar-splash/grid-steps.webp" alt="Panels collect sun, battery stores energy, home is powered, you get paid" loading="lazy" />
           <ol className="ss-steps">
-            <li><strong>Enter your zip code.</strong> We check whether local solar installers serve your area.</li>
+            <li><strong>Enter your zip code.</strong> We check which programs and installers serve your area.</li>
             <li><strong>Answer a few quick questions</strong> about your home and your power bill.</li>
-            <li><strong>Hear from a local solar specialist</strong> who can show you what you&apos;d save and walk you through your options. No obligation.</li>
+            <li><strong>A local solar specialist shows you exactly what you qualify for</strong>, including what you could save and earn. No obligation.</li>
           </ol>
+
+          <img className="ss-img" src="/solar-splash/happy-homeowner.webp" alt="Happy homeowner with solar" loading="lazy" />
 
           <h2>Common questions</h2>
           <div className="ss-faq">
             <p className="ss-q">Does it cost anything to check?</p>
-            <p>No. Checking your zip code and getting your options is free, and you&apos;re never obligated to buy.</p>
+            <p>No. Checking your zip code is free, and you&apos;re never obligated to buy.</p>
+            <p className="ss-q">How do I find out which incentives I qualify for?</p>
+            <p>Start with your zip code. Programs and rebates change by area, and a local specialist will go over what&apos;s available for your home.</p>
             <p className="ss-q">Do I need perfect credit?</p>
-            <p>Not always. Requirements vary by installer and program, and a specialist can tell you what&apos;s available for your situation.</p>
+            <p>Not always. Requirements vary by installer and program.</p>
             <p className="ss-q">What if I rent?</p>
-            <p>You need to own the home to install solar, so these options are for homeowners only.</p>
-            <p className="ss-q">How much will I save?</p>
-            <p>It depends on your home, your roof, your utility rates and how much power you use. Your specialist will give you an estimate for your home.</p>
+            <p>You need to own the home to install solar, so these programs are for homeowners only.</p>
           </div>
         </article>
 
@@ -134,7 +165,8 @@ export default function SolarSplash({ stateName }) {
         <p className="ss-disclaimer">
           Remodel Wiz is a free service that connects homeowners with independent local contractors. Not all
           homeowners or zip codes will qualify. Savings vary by home, usage, utility rates and the option you
-          choose. <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms</a>
+          choose. Incentives, rebates and grid payment programs vary by location and utility, can change or end, and
+          are not available everywhere. Images are illustrations. <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms</a>
         </p>
       </main>
 
@@ -165,6 +197,11 @@ export default function SolarSplash({ stateName }) {
         .ss-steps li { margin: 0 0 10px; }
         .ss-faq .ss-q { font-weight: 800; color: #111827; margin: 16px 0 4px; }
         .ss-bottom { margin-top: 8px; }
+        .ss-kicker { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #6b7280; margin: 6px 0 0; font-weight: 700; }
+        .ss-hero { width: 100%; border-radius: 14px; margin: 0 0 16px; display: block; aspect-ratio: 16/9; object-fit: cover; }
+        .ss-img { width: 100%; max-width: 520px; display: block; margin: 18px auto 22px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+        .ss-gets { list-style: none; padding: 0; margin: 0 0 8px; }
+        .ss-gets li { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #111827; padding: 6px 0; }
         .ss-disclaimer { font-size: 13px; color: #6b7280; line-height: 1.5; margin-top: 24px; }
         .ss-disclaimer a { color: #6b7280; }
         @media (max-width: 480px) { .ss-main h1 { font-size: 25px; } .ss-sub { font-size: 16px; } }
