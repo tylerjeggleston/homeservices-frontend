@@ -680,13 +680,29 @@ const progressPercent = useMemo(() => {
   }).catch(() => {});
 }, []);
 
-  // A landing page (e.g. /solar-savings) can pass ?zip=12345: fill the zip step so the visitor just confirms it
+  // A landing page (e.g. /solar-savings) can pass ?zip=12345: the visitor already entered it there, so fill it
+  // and start on step 2. The zip step is still counted (pixel + funnel report) as if they had clicked through it.
+  const urlZipAppliedRef = useRef(false);
   useEffect(() => {
+    if (urlZipAppliedRef.current || !steps.length) return;
+    urlZipAppliedRef.current = true;
     try {
       const zip = new URLSearchParams(window.location.search).get("zip") || "";
-      if (/^\d{5}$/.test(zip)) setForm((prev) => (prev.zip ? prev : { ...prev, zip }));
+      if (!/^\d{5}$/.test(zip) || sessionStorage.getItem("crossSellPrefill")) return;
+      setForm((prev) => ({ ...prev, zip }));
+      if (steps[0]?.key !== "zip") return;
+      if (window.fbq) {
+        window.fbq("trackCustom", "FunnelStep", { step: "zip", funnel: config?.slug || "", content_name: "zip", content_category: config?.slug || "" });
+        window.fbq("track", "ViewContent", { content_name: "zip", content_category: config?.slug || "" });
+      }
+      fetch(`${OTP_API_BASE}/api/funnel/step`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ funnel: config?.slug || "", step: "zip", sessionId: getConsentSessionId(), zip, state: "", affiliateId: "" }),
+      }).catch(() => {});
+      setStepIndex(1);
     } catch (_) {}
-  }, []);
+  }, [steps]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Apply cross-sell prefill after hydration, once steps are available
   const prefillAppliedRef = useRef(false);
