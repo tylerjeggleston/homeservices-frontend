@@ -93,7 +93,7 @@ export default function SolarSplash({ stateName }) {
             In other words, <strong>your bill is helping pay for Big Tech&apos;s power</strong>. And with more of these
             facilities coming, many homeowners expect rates to keep climbing.
           </p>
-          <img className="ss-img ss-wide" src="/solar-splash/rising-bills.webp" alt="Homeowner frustrated by a rising electric bill" loading="lazy" />
+          <img className="ss-img ss-wide" src="/solar-splash/bill-shock.webp" alt="Homeowner frustrated by a rising electric bill" loading="lazy" />
 
           <h2>Now homeowners are getting paid to power the grid</h2>
           <p>
@@ -143,7 +143,7 @@ export default function SolarSplash({ stateName }) {
             <li><strong>A local solar specialist shows you exactly what you qualify for</strong>, including what you could save and earn. No obligation.</li>
           </ol>
 
-          <img className="ss-img" src="/solar-splash/happy-homeowner.webp" alt="Happy homeowner with solar" loading="lazy" />
+          <img className="ss-img" src="/solar-splash/homeowners-porch.webp" alt="Happy homeowner with solar" loading="lazy" />
 
           <h2>Common questions</h2>
           <div className="ss-faq">
