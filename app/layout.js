@@ -1,6 +1,7 @@
 import "./globals.css";
 import Script from "next/script";
 import MetaPixel from "../components/MetaPixel";
+import OpenAIPixel from "../components/OpenAIPixel";
 
 export const metadata = {
   title: "Remodel Wiz",
@@ -86,6 +87,9 @@ export default function RootLayout({ children }) {
 
         {/* Meta Pixel — skips /affiliate/* routes automatically */}
         <MetaPixel />
+
+        {/* OpenAI (ChatGPT) Ads pixel */}
+        <OpenAIPixel />
       </body>
     </html>
   );

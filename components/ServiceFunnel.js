@@ -116,8 +116,16 @@ const OUR_PIXEL_ID = "1277043514524468";
 // otherwise "SubmitApplication"), with the server's event id so Meta dedupes it with the server's copy.
 // Any affiliate pixel on the page still gets "Lead" on every submit. Older server reply → "Lead".
 function fireLeadEvent(submitData) {
-  if (typeof window === "undefined" || !window.fbq) return;
+  if (typeof window === "undefined") return;
   const event = submitData?.metaEvent || "Lead";
+  // OpenAI Ads: lead_created only for sellable leads (same rule as Meta's Lead)
+  if (event === "Lead" && window.oaiq) {
+    try {
+      window.oaiq("measure", "lead_created", { type: "customer_action" },
+        submitData?.metaEventId ? { event_id: submitData.metaEventId } : undefined);
+    } catch (_) {}
+  }
+  if (!window.fbq) return;
   const options = submitData?.metaEventId ? { eventID: submitData.metaEventId } : undefined;
   let pixelIds = [];
   try {
