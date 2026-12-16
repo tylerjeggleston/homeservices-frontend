@@ -680,6 +680,14 @@ const progressPercent = useMemo(() => {
   }).catch(() => {});
 }, []);
 
+  // A landing page (e.g. /solar-savings) can pass ?zip=12345: fill the zip step so the visitor just confirms it
+  useEffect(() => {
+    try {
+      const zip = new URLSearchParams(window.location.search).get("zip") || "";
+      if (/^\d{5}$/.test(zip)) setForm((prev) => (prev.zip ? prev : { ...prev, zip }));
+    } catch (_) {}
+  }, []);
+
   // Apply cross-sell prefill after hydration, once steps are available
   const prefillAppliedRef = useRef(false);
   useEffect(() => {
