@@ -64,14 +64,14 @@ export default function SolarSplash({ stateName }) {
       </header>
 
       <main className="ss-main">
-        <h1>{who}: See If No-Upfront-Cost Solar Is Available in Your Zip Code</h1>
-        <p className="ss-sub">If your power bill is over $100 a month, solar could lower what you pay each month.</p>
+        <h1>{who} Can Now Get Solar Panels For No Upfront Cost!</h1>
+        <p className="ss-sub">If you pay more than $99/month for power, you will most likely qualify.</p>
 
         <div className="ss-card">
           <p className="ss-card-title">You may qualify if:</p>
           <ul className="ss-reqs">
             <li><Check /><span>You own your home</span></li>
-            <li><Check /><span>Your power bill is over $100 a month</span></li>
+            <li><Check /><span>Your power bill is over $99 a month</span></li>
             <li><Check /><span>A local installer serves your zip code</span></li>
           </ul>
           <ZipBox id="check-top" />
