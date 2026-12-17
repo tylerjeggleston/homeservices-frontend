@@ -76,12 +76,13 @@ export default function SolarSplash({ stateName }) {
   const where = stateName ? `in ${stateName}` : "in your area";
 
   useEffect(() => {
-    trackSplash("pageview");
+    // wait a moment so the session recorder has set this visit's session id (links pageview to later steps)
+    const pv = setTimeout(() => trackSplash("pageview"), 1000);
     const marks = [
       ["read_half", document.getElementById("ss-half")],
       ["read_bottom", document.getElementById("check-bottom")],
     ].filter(([, el]) => el);
-    if (!("IntersectionObserver" in window)) return;
+    if (!("IntersectionObserver" in window)) return () => clearTimeout(pv);
     const seen = new Set();
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
@@ -97,7 +98,10 @@ export default function SolarSplash({ stateName }) {
       el.dataset.ssStep = step;
       io.observe(el);
     }
-    return () => io.disconnect();
+    return () => {
+      clearTimeout(pv);
+      io.disconnect();
+    };
   }, []);
 
   return (
