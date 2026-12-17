@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { getTrafficSource } from "../lib/trafficSource";
 import Image from "next/image";
 
 //const OTP_API_BASE = "https://homeservices-backend-1fe53ea28f51.herokuapp.com";
@@ -676,6 +677,7 @@ const progressPercent = useMemo(() => {
       zip: "",
       state: "",
       affiliateId: tracking.affiliateId || config?.affiliateSlug || "",
+      source: getTrafficSource(),
     }),
   }).catch(() => {});
 }, []);
@@ -698,7 +700,7 @@ const progressPercent = useMemo(() => {
       fetch(`${OTP_API_BASE}/api/funnel/step`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ funnel: config?.slug || "", step: "zip", sessionId: getConsentSessionId(), zip, state: "", affiliateId: "" }),
+        body: JSON.stringify({ funnel: config?.slug || "", step: "zip", sessionId: getConsentSessionId(), zip, state: "", affiliateId: "", source: getTrafficSource() }),
       }).catch(() => {});
       setStepIndex(1);
     } catch (_) {}
@@ -1153,6 +1155,7 @@ const progressPercent = useMemo(() => {
           zip: form.zip || "",
           state: form.state || "",
           affiliateId: form.affiliateId || "",
+          source: getTrafficSource(),
         }),
       }).catch(() => {});
     } catch (_) {}

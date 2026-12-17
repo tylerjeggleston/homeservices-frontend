@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getTrafficSource } from "../lib/trafficSource";
 import HomeLogoButton from "./HomeLogoButton";
 
 // Advertorial-style landing page for solar (ChatGPT / native ads): explains the offer first, then sends the
@@ -9,6 +10,22 @@ import HomeLogoButton from "./HomeLogoButton";
 // bylines, and the site never names the parent company.
 
 const FUNNEL = "/solar-v1pvcs";
+const STEP_API = "https://homeservicesbackend-49679431e329.herokuapp.com/api/funnel/step";
+
+// Logs to the same funnel report as the form, under funnel "solar-savings":
+// pageview → read_half (reached the middle) → read_bottom (reached the last zip box) → zip_submit
+function trackSplash(step, zip = "") {
+  try {
+    const sessionId =
+      sessionStorage.getItem("rrwebSessionId") || localStorage.getItem("rec_sid") || window?.ConsentRecorder?.getSessionId?.() || "";
+    fetch(STEP_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({ funnel: "solar-savings", step, sessionId, zip, state: "", affiliateId: "", source: getTrafficSource() }),
+    }).catch(() => {});
+  } catch (_) {}
+}
 
 function ZipBox({ id, label = "Check My Zip Code" }) {
   const [zip, setZip] = useState("");
@@ -21,6 +38,7 @@ function ZipBox({ id, label = "Check My Zip Code" }) {
       setError("Please enter a 5-digit zip code.");
       return;
     }
+    trackSplash("zip_submit", clean);
     const params = new URLSearchParams(window.location.search);
     params.set("zip", clean);
     window.location.href = `${FUNNEL}?${params.toString()}`;
@@ -56,6 +74,31 @@ const Check = () => (
 export default function SolarSplash({ stateName }) {
   const who = stateName ? `${stateName} Homeowners` : "Homeowners";
   const where = stateName ? `in ${stateName}` : "in your area";
+
+  useEffect(() => {
+    trackSplash("pageview");
+    const marks = [
+      ["read_half", document.getElementById("ss-half")],
+      ["read_bottom", document.getElementById("check-bottom")],
+    ].filter(([, el]) => el);
+    if (!("IntersectionObserver" in window)) return;
+    const seen = new Set();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const step = e.target.dataset.ssStep;
+        if (e.isIntersecting && !seen.has(step)) {
+          seen.add(step);
+          trackSplash(step);
+          io.unobserve(e.target);
+        }
+      }
+    });
+    for (const [step, el] of marks) {
+      el.dataset.ssStep = step;
+      io.observe(el);
+    }
+    return () => io.disconnect();
+  }, []);
 
   return (
     <div className="ss-page">
@@ -112,7 +155,7 @@ export default function SolarSplash({ stateName }) {
             <a href="#check-bottom" className="ss-btn">Check My Zip Code →</a>
           </div>
 
-          <h2>Programs, incentives and rebates most homeowners never hear about</h2>
+          <h2 id="ss-half">Programs, incentives and rebates most homeowners never hear about</h2>
           <p>
             Between state programs, local incentives, utility rebates and grid payment programs, there&apos;s more
             money on the table for solar than most people realize. The catch: <strong>it all depends on your zip
