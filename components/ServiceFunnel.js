@@ -137,8 +137,8 @@ const OUR_PIXEL_ID = "1277043514524468";
 function fireLeadEvent(submitData) {
   if (typeof window === "undefined") return;
   const event = submitData?.metaEvent || "Lead";
-  // OpenAI Ads: lead_created only for sellable leads (same rule as Meta's Lead)
-  if (event === "Lead" && window.oaiq) {
+  // OpenAI Ads: lead_created only for sellable leads (same rule as Meta's Lead) that came from a ChatGPT ad
+  if (event === "Lead" && window.oaiq && getTrafficSource() === "chatgpt") {
     try {
       window.oaiq("measure", "lead_created", { type: "customer_action" },
         submitData?.metaEventId ? { event_id: submitData.metaEventId } : undefined);
