@@ -78,6 +78,13 @@ export default function SolarSplash({ stateName }) {
   useEffect(() => {
     // wait a moment so the session recorder has set this visit's session id (links pageview to later steps)
     const pv = setTimeout(() => trackSplash("pageview"), 1000);
+    // OpenAI Ads: tell the pixel this landing page was viewed (leads are still sent from the form)
+    try {
+      window.oaiq?.("measure", "page_viewed", {
+        type: "contents",
+        contents: [{ id: "solar-savings", name: "Solar savings page", content_type: "page" }],
+      });
+    } catch (_) {}
     const marks = [
       ["read_half", document.getElementById("ss-half")],
       ["read_bottom", document.getElementById("check-bottom")],

@@ -13,6 +13,10 @@ export default function RootLayout({ children }) {
 
   return (
     <html lang="en">
+      <head>
+        {/* OpenAI (ChatGPT) Ads pixel */}
+        <OpenAIPixel />
+      </head>
       <body>
         {children}
 
@@ -87,9 +91,6 @@ export default function RootLayout({ children }) {
 
         {/* Meta Pixel — skips /affiliate/* routes automatically */}
         <MetaPixel />
-
-        {/* OpenAI (ChatGPT) Ads pixel */}
-        <OpenAIPixel />
       </body>
     </html>
   );
