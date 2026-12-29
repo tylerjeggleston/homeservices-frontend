@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getTrafficSource } from "../lib/trafficSource";
+import { getVisitId } from "../lib/visitId";
 import HomeLogoButton from "./HomeLogoButton";
 
 // Advertorial-style landing page for solar (ChatGPT / native ads): explains the offer first, then sends the
@@ -16,13 +17,11 @@ const STEP_API = "https://homeservicesbackend-49679431e329.herokuapp.com/api/fun
 // pageview → read_half (reached the middle) → read_bottom (reached the last zip box) → zip_submit
 function trackSplash(step, zip = "") {
   try {
-    const sessionId =
-      sessionStorage.getItem("rrwebSessionId") || localStorage.getItem("rec_sid") || window?.ConsentRecorder?.getSessionId?.() || "";
     fetch(STEP_API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       keepalive: true,
-      body: JSON.stringify({ funnel: "solar-savings", step, sessionId, zip, state: "", affiliateId: "", source: getTrafficSource() }),
+      body: JSON.stringify({ funnel: "solar-savings", step, sessionId: getVisitId(), zip, state: "", affiliateId: "", source: getTrafficSource() }),
     }).catch(() => {});
   } catch (_) {}
 }
@@ -76,8 +75,7 @@ export default function SolarSplash({ stateName }) {
   const where = stateName ? `in ${stateName}` : "in your area";
 
   useEffect(() => {
-    // wait a moment so the session recorder has set this visit's session id (links pageview to later steps)
-    const pv = setTimeout(() => trackSplash("pageview"), 1000);
+    trackSplash("pageview");
     // OpenAI Ads: tell the pixel this landing page was viewed (leads are still sent from the form)
     try {
       window.oaiq?.("measure", "page_viewed", {
@@ -89,7 +87,7 @@ export default function SolarSplash({ stateName }) {
       ["read_half", document.getElementById("ss-half")],
       ["read_bottom", document.getElementById("check-bottom")],
     ].filter(([, el]) => el);
-    if (!("IntersectionObserver" in window)) return () => clearTimeout(pv);
+    if (!("IntersectionObserver" in window)) return;
     const seen = new Set();
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
@@ -105,10 +103,7 @@ export default function SolarSplash({ stateName }) {
       el.dataset.ssStep = step;
       io.observe(el);
     }
-    return () => {
-      clearTimeout(pv);
-      io.disconnect();
-    };
+    return () => io.disconnect();
   }, []);
 
   return (

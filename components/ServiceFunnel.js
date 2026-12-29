@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getTrafficSource } from "../lib/trafficSource";
+import { getVisitId } from "../lib/visitId";
 import Image from "next/image";
 
 //const OTP_API_BASE = "https://homeservices-backend-1fe53ea28f51.herokuapp.com";
@@ -673,7 +674,7 @@ const progressPercent = useMemo(() => {
     body: JSON.stringify({
       funnel: config?.slug || "",
       step: "pageview",
-      sessionId: getConsentSessionId(),
+      sessionId: getVisitId(),
       zip: "",
       state: "",
       affiliateId: tracking.affiliateId || config?.affiliateSlug || "",
@@ -700,7 +701,7 @@ const progressPercent = useMemo(() => {
       fetch(`${OTP_API_BASE}/api/funnel/step`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ funnel: config?.slug || "", step: "zip", sessionId: getConsentSessionId(), zip, state: "", affiliateId: "", source: getTrafficSource() }),
+        body: JSON.stringify({ funnel: config?.slug || "", step: "zip", sessionId: getVisitId(), zip, state: "", affiliateId: "", source: getTrafficSource() }),
       }).catch(() => {});
       setStepIndex(1);
     } catch (_) {}
@@ -1151,7 +1152,7 @@ const progressPercent = useMemo(() => {
         body: JSON.stringify({
           funnel: config?.slug || "",
           step: stepKey || "",
-          sessionId: getConsentSessionId(),
+          sessionId: getVisitId(),
           zip: form.zip || "",
           state: form.state || "",
           affiliateId: form.affiliateId || "",
