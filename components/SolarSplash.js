@@ -165,7 +165,7 @@ export default function SolarSplash({ stateName }) {
 
           <div className="ss-inline-cta">
             <p>See if your home could get paid to power the grid {where}.</p>
-            <a href="#check-bottom" className="ss-btn">Check My Zip Code →</a>
+            <ZipBox id="check-mid" />
           </div>
 
           <h2 id="ss-half">Programs, incentives and rebates most homeowners never hear about</h2>
@@ -241,15 +241,16 @@ export default function SolarSplash({ stateName }) {
         .ss-zip { display: flex; flex-wrap: wrap; gap: 10px; }
         .ss-zip input { flex: 1 1 100%; min-width: 0; font-size: 18px; padding: 14px 14px; border: 2px solid #d1d5db; border-radius: 10px; }
         .ss-zip input:focus { outline: none; border-color: #16a34a; }
-        .ss-zip button, .ss-btn { flex: 1 1 100%; background: #16a34a; color: #fff; border: 0; border-radius: 10px; padding: 15px 18px; font-size: 18px; font-weight: 800; cursor: pointer; text-align: center; text-decoration: none; display: inline-block; }
-        .ss-zip button:hover, .ss-btn:hover { background: #15803d; }
+        .ss-zip button { flex: 1 1 100%; background: #16a34a; color: #fff; border: 0; border-radius: 10px; padding: 15px 18px; font-size: 18px; font-weight: 800; cursor: pointer; text-align: center; text-decoration: none; display: inline-block; }
+        .ss-zip button:hover { background: #15803d; }
         .ss-zip-error { width: 100%; color: #dc2626; margin: 0; font-size: 15px; }
         .ss-zip-note { width: 100%; margin: 2px 0 0; font-size: 14px; color: #6b7280; text-align: center; }
         .ss-article { margin: 28px 0; font-size: 17px; line-height: 1.65; }
         .ss-article h2 { font-size: 23px; line-height: 1.3; color: #111827; margin: 28px 0 10px; }
         .ss-article p { margin: 0 0 14px; }
         .ss-inline-cta { background: #ecfdf5; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px; margin: 22px 0; text-align: center; }
-        .ss-inline-cta p { font-weight: 700; margin: 0 0 12px; }
+        .ss-inline-cta > p { font-weight: 700; margin: 0 0 12px; }
+        .ss-inline-cta .ss-zip p { margin: 0; line-height: 1.4; }
         .ss-steps { padding-left: 22px; margin: 0; }
         .ss-steps li { margin: 0 0 10px; }
         .ss-faq .ss-q { font-weight: 800; color: #111827; margin: 16px 0 4px; }
