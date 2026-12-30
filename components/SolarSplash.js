@@ -117,6 +117,11 @@ export default function SolarSplash({ stateName }) {
         <h1>{who} Can Now Get Solar Panels For No Upfront Cost!</h1>
         <p className="ss-sub">If you pay more than $99/month for power, you will most likely qualify.</p>
 
+        {/* Phones get the zip box here, above the photo; wider screens keep it inside the checklist card */}
+        <div className="ss-card ss-phone-zip">
+          <ZipBox id="check-top-phone" />
+        </div>
+
         <img className="ss-hero" src="/solar-splash/hero.webp" alt="Installers putting solar panels on a home's roof" />
 
         <div className="ss-card">
@@ -126,7 +131,9 @@ export default function SolarSplash({ stateName }) {
             <li><Check /><span>Your power bill is over $99 a month</span></li>
             <li><Check /><span>A local installer serves your zip code</span></li>
           </ul>
-          <ZipBox id="check-top" />
+          <div className="ss-wide-zip">
+            <ZipBox id="check-top" />
+          </div>
         </div>
 
         <article className="ss-article">
@@ -255,6 +262,12 @@ export default function SolarSplash({ stateName }) {
         .ss-gets li { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #111827; padding: 6px 0; }
         .ss-disclaimer { font-size: 13px; color: #6b7280; line-height: 1.5; margin-top: 24px; }
         .ss-disclaimer a { color: #6b7280; }
+        .ss-phone-zip { display: none; }
+        @media (max-width: 640px) {
+          .ss-phone-zip { display: block; margin: 0 0 16px; }
+          .ss-wide-zip { display: none; }
+          .ss-reqs { margin-bottom: 0; }
+        }
         @media (max-width: 480px) { .ss-main h1 { font-size: 25px; } .ss-sub { font-size: 16px; } }
       `}</style>
     </div>
